@@ -1,24 +1,28 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>YouTube Timestamp Generator - Free YouTube Chapters Tool</title>
-    <meta name="description" content="Generate professional YouTube timestamps and chapters instantly. Free tool to create formatted timestamps for your YouTube video descriptions. Improve video SEO and viewer engagement." />
-    <meta name="keywords" content="youtube timestamp generator, youtube chapters generator, youtube timestamps tool, youtube chapters, video timestamps" />
-    <meta property="og:title" content="YouTube Timestamp Generator - Free YouTube Chapters Tool" />
-    <meta property="og:description" content="Generate professional YouTube timestamps and chapters instantly. Free tool to create formatted timestamps for your YouTube video descriptions." />
-    <meta property="og:image" content="https://bolt.new/static/og_default.png" />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="YouTube Timestamp Generator - Free YouTube Chapters Tool" />
-    <meta name="twitter:description" content="Generate professional YouTube timestamps and chapters instantly. Free tool for content creators." />
-    <meta name="twitter:image" content="https://bolt.new/static/og_default.png" />
-    <meta name="theme-color" content="#3B82F6" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<!DOCTYPE html>
+<html>
+<head>
+  <title>YouTube Timestamp Generator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body style="font-family: Arial; text-align:center; padding:20px; background:#111; color:#fff;">
+
+<h1>YouTube Timestamp Generator</h1>
+
+<input id="time" placeholder="Enter seconds (e.g. 90)" style="padding:10px; width:200px;">
+<br><br>
+
+<button onclick="convert()" style="padding:10px 20px;">Generate Timestamp</button>
+
+<h2 id="result"></h2>
+
+<script>
+function convert(){
+  let sec = document.getElementById("time").value;
+  let m = Math.floor(sec/60);
+  let s = sec % 60;
+  document.getElementById("result").innerText = m + ":" + (s<10?"0":"") + s;
+}
+</script>
+
+</body>
 </html>
