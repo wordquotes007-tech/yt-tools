@@ -8,7 +8,7 @@
 
 <h1>YouTube Timestamp Generator</h1>
 
-<input id="time" placeholder="Enter seconds (e.g. 90)" style="padding:10px; width:200px;">
+<input id="time" type="number" placeholder="Enter seconds (e.g. 90)" style="padding:10px; width:200px;">
 <br><br>
 
 <button onclick="convert()" style="padding:10px 20px;">Generate Timestamp</button>
@@ -18,9 +18,20 @@
 <script>
 function convert(){
   let sec = document.getElementById("time").value;
-  let m = Math.floor(sec/60);
+
+  if(sec === "" || sec <= 0){
+    document.getElementById("result").innerText = "Enter valid seconds!";
+    return;
+  }
+
+  sec = parseInt(sec);
+
+  let m = Math.floor(sec / 60);
   let s = sec % 60;
-  document.getElementById("result").innerText = m + ":" + (s<10?"0":"") + s;
+
+  let result = m + ":" + (s < 10 ? "0" : "") + s;
+
+  document.getElementById("result").innerText = result;
 }
 </script>
 
